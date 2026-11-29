@@ -35,7 +35,7 @@ export function HomeHeader() {
             className="inline-flex items-center justify-center rounded-full border border-white/12 bg-white/6 px-3 py-2 text-sm font-medium text-white/92 transition hover:bg-white/10 sm:px-4"
             onClick={() => setOpen(false)}
           >
-            Scan
+            Sample
           </Link>
           <button
             type="button"
@@ -66,7 +66,7 @@ export function HomeHeader() {
               {item.label}
             </a>
           ))}
-          <p className="px-3 pt-2 text-xs text-white/45">Informational privacy tools — not legal advice. Human review for removals.</p>
+          <p className="px-3 pt-2 text-xs text-white/45">Prototype preview. No live scans, removal services, or account features are connected.</p>
         </nav>
       )}
     </header>

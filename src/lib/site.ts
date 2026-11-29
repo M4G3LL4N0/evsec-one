@@ -2,10 +2,10 @@ export const siteConfig = {
   name: "EvSec-One",
   domain: "evsec.one",
   noaerthSubdomain: "evsec-one.noaerth.com",
-  tagline: "Premium Digital Protection",
+  tagline: "Personal security, made clearer",
   description:
-    "EvSec-One provides world-class privacy protection with enterprise-grade safeguards - simplified for personal use. Monitor exposures, automatically remove public data, and continuously improve your digital security.",
-  ctaPrimary: "Check Your Exposure",
+    "EvSec-One is an early personal-security prototype with a local sample review. No live scans, monitoring, removal services, accounts, or billing are connected.",
+  ctaPrimary: "Explore the Sample Demo",
   ctaSecondary: "See Platform",
   nav: [
     { href: "#platform", label: "Platform" },

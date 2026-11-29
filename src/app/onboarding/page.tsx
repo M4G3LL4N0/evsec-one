@@ -1,85 +1,23 @@
-"use client";
-
-import { PageShell } from "@/components/shared/page-shell";
+import Link from "next/link";
 import { SubpageVisual } from "@/components/SubpageVisual";
-import { Button } from "@/components/ui/button";
-import { CheckCircle2, Shield, Lock, BadgeCheck, ArrowRight } from "lucide-react";
-import { cn } from "@/lib/utils";
-
-const steps = [
-  {
-    title: "Account Secured",
-    description: "Your protection dashboard is ready",
-    icon: <Shield className="w-5 h-5 text-purple-400" />,
-  },
-  {
-    title: "Initial Scan Complete",
-    description: "We've identified key exposures",
-    icon: <CheckCircle2 className="w-5 h-5 text-green-400" />,
-  },
-  {
-    title: "Encryption Active",
-    description: "All data is 256-bit encrypted",
-    icon: <Lock className="w-5 h-5 text-blue-400" />,
-  },
-];
+import { PageShell } from "@/components/shared/page-shell";
 
 export default function OnboardingPage() {
   return (
     <>
-    <SubpageVisual variant="default" />
+      <SubpageVisual variant="default" />
       <PageShell
-      title="Welcome to EvSec-One"
-      description="Your personal security platform is being configured"
-      className="max-w-2xl"
-    >
-      <div className="mx-auto rounded-2xl border border-white/10 bg-gradient-to-b from-black/40 to-black/20 p-8 backdrop-blur">
-        <div className="space-y-8">
-          <div className="flex flex-col items-center text-center">
-            <div className="relative mb-6">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500/20 to-indigo-500/20 blur-md" />
-              <div className="relative flex items-center justify-center w-16 h-16 rounded-full bg-black border border-white/10">
-                <BadgeCheck className="w-8 h-8 text-indigo-400" />
-              </div>
-            </div>
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent">
-              Protection Activated
-            </h2>
-            <p className="text-white/70 mt-2 max-w-md">
-              Your EvSec-One platform is ready. Let's complete setup.
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            {steps.map((step, i) => (
-              <div key={i} className="flex items-start gap-4">
-                <div className="p-1.5 rounded-lg bg-white/5 border border-white/10">
-                  {step.icon}
-                </div>
-                <div>
-                  <h3 className="font-medium">{step.title}</h3>
-                  <p className="text-sm text-white/60 mt-1">{step.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="pt-4">
-            <Button
-              className="w-full bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600"
-              size="lg"
-            >
-              <span className="relative">
-                Enter Dashboard
-                <span className="absolute -right-6 group-hover:translate-x-1 transition-transform">
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-              </span>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </PageShell>
-  </>
-  )
+        title="Prototype preview"
+        description="No account setup or protection service is running. This page explains the current state and points to the safe local example."
+        className="max-w-2xl"
+      >
+        <section className="rounded-3xl border border-white/10 bg-gradient-to-b from-slate-950/90 to-slate-900/70 p-7 sm:p-9" aria-labelledby="onboarding-status-title">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-200">Early concept</p>
+          <h2 id="onboarding-status-title" className="mt-3 text-2xl font-semibold text-white">Nothing has been activated</h2>
+          <p className="mt-3 leading-7 text-white/70">EvSec-One has no account setup, live scan, external monitoring, or connected encryption service. The sample experience uses fictional examples and runs locally in your browser.</p>
+          <Link href="/scan" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-2xl bg-white px-5 py-3 font-medium text-black transition hover:opacity-90">Explore the sample</Link>
+        </section>
+      </PageShell>
+    </>
+  );
 }
