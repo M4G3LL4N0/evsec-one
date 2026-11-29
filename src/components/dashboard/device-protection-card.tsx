@@ -21,7 +21,7 @@ export function DeviceProtectionCard() {
     <div className="p-6 border border-white/10 rounded-2xl bg-gradient-to-b from-black/50 to-black/20 backdrop-blur">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold">Device Protection</h3>
-        <button className="text-xs px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+        <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
           Settings
         </button>
       </div>
@@ -66,7 +66,7 @@ export function DeviceProtectionCard() {
                     <div className="text-xs text-white/60">{check.recommendation}</div>
                   </div>
                 </div>
-                <button className="text-xs px-2 py-1 rounded-md border border-white/10 hover:bg-white/5 transition-colors">
+                <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-2 py-1 rounded-md border border-white/10 hover:bg-white/5 transition-colors">
                   Fix
                 </button>
               </div>
@@ -75,7 +75,7 @@ export function DeviceProtectionCard() {
         })}
       </div>
       <div className="mt-4 pt-4 border-t border-white/5 text-center">
-        <button className="text-xs px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors">
+        <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors">
           Run Device Scan
         </button>
       </div>

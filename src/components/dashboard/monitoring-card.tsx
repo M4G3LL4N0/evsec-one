@@ -9,7 +9,7 @@ export function MonitoringCard() {
     <div className="p-6 border border-white/10 rounded-2xl bg-gradient-to-b from-black/50 to-black/20 backdrop-blur">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold">Monitoring Status</h3>
-        <button className="text-xs px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+        <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
           Settings
         </button>
       </div>
@@ -51,7 +51,7 @@ export function MonitoringCard() {
           </div>
         </div>
       </div>
-      <button className="mt-6 w-full text-xs px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors">
+      <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 mt-6 w-full text-xs px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors">
         Run Scan Now
       </button>
     </div>

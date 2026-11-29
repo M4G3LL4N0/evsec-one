@@ -15,7 +15,7 @@ export function BrokerRemovalQueue() {
             {brokerQueue.filter(b => b.status === 'processing').length} Active
           </span>
         </div>
-        <button className="text-xs px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+        <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
           View dashboard
         </button>
       </div>
@@ -105,7 +105,7 @@ export function BrokerRemovalQueue() {
           })}
       </div>
       <div className="mt-4 pt-4 border-t border-white/5 text-center">
-        <button className="text-xs px-3 py-1.5 rounded-md border border-white/10 hover:bg-white/5 transition-colors">
+        <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-3 py-1.5 rounded-md border border-white/10 hover:bg-white/5 transition-colors">
           View all broker removals
         </button>
       </div>

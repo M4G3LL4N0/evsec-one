@@ -8,9 +8,9 @@ export const siteConfig = {
   ctaPrimary: "Explore the Sample Demo",
   ctaSecondary: "See Platform",
   nav: [
-    { href: "#platform", label: "Platform" },
-    { href: "#layers", label: "Layers" },
-    { href: "#how-it-works", label: "How it Works" },
-    { href: "#why-evsec", label: "Why EvSec-One" },
+    { href: "#platform", label: "Product direction" },
+    { href: "#layers", label: "Concepts" },
+    { href: "#how-it-works", label: "Principles" },
+    { href: "#why-evsec", label: "About the prototype" },
   ],
 };

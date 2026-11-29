@@ -83,7 +83,7 @@ export function ProtectionLayersCard() {
                   </div>
                 </div>
                 {layer.status === 'pending' ? (
-                  <button className="text-xs px-2 py-1 rounded-md border border-white/10 hover:bg-white/5 transition-colors">
+                  <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-2 py-1 rounded-md border border-white/10 hover:bg-white/5 transition-colors">
                     Enable
                   </button>
                 ) : (
@@ -104,7 +104,7 @@ export function ProtectionLayersCard() {
           );
         })}
       </div>
-      <button className="mt-6 w-full text-sm px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors">
+      <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 mt-6 w-full text-sm px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors">
         Upgrade Protection
       </button>
     </div>

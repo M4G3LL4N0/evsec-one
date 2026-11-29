@@ -7,7 +7,7 @@ export function ExposureSummary() {
     <div className="p-6 border border-white/10 rounded-2xl bg-gradient-to-b from-black/50 to-black/20 backdrop-blur">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold">Exposure Summary</h3>
-        <button className="text-xs px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+        <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
           View details
         </button>
       </div>

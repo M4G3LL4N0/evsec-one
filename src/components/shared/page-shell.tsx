@@ -1,7 +1,5 @@
 import { Logo } from "./logo";
-import { Button } from "../ui/button";
 import Link from "next/link";
-import { Lock, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function PageShell({
@@ -25,17 +23,7 @@ export function PageShell({
             <Link href="/" className="hover:opacity-80 transition-opacity">
               <Logo />
             </Link>
-            <div className="flex items-center gap-2 text-xs text-white/60">
-              <div className="flex items-center gap-1">
-                <Lock className="w-3 h-3 text-green-400" />
-                <span>Secure Connection</span>
-              </div>
-              <div className="h-3 w-px bg-white/20"></div>
-              <div className="flex items-center gap-1">
-                <Shield className="w-3 h-3 text-blue-400" />
-                <span>256-bit Encryption</span>
-              </div>
-            </div>
+            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/65">Prototype preview</span>
           </div>
         </header>
 
@@ -54,14 +42,7 @@ export function PageShell({
           {children}
 
           <div className="mt-8 text-center text-sm text-white/60">
-            Need help?{' '}
-            <Button 
-              variant="link" 
-              className="text-sm hover:text-indigo-400 transition-colors" 
-              asChild
-            >
-              <Link href="/about">Contact Support</Link>
-            </Button>
+            <Link href="/about" className="underline decoration-white/25 underline-offset-4 hover:text-white">About this prototype</Link>
           </div>
         </div>
       </div>

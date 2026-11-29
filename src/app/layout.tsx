@@ -3,9 +3,9 @@ import { VentureSignature } from "@/components/VentureSignature";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "EvSec-One",
+  title: "EvSec-One | Personal Security Prototype",
   description:
-    "Security for everyone. Exposure visibility, privacy hardening, removal workflows, and calm personal digital protection.",
+    "An early personal-security prototype with a local sample review. No live scans, monitoring, removal services, accounts, or billing are connected.",
 };
 
 export default function RootLayout({

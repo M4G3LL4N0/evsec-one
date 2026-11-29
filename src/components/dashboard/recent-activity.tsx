@@ -53,8 +53,8 @@ export function RecentActivity() {
   return (
     <div className="p-6 border border-white/10 rounded-2xl bg-gradient-to-b from-black/50 to-black/20 backdrop-blur">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold">Recent Activity</h3>
-        <button className="text-xs px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+        <h3 className="text-lg font-semibold">Example activity</h3>
+        <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
           View all
         </button>
       </div>
@@ -83,10 +83,10 @@ export function RecentActivity() {
       </div>
       <div className="mt-4 pt-4 border-t border-white/5 text-center">
         <Link 
-          href="/activity" 
+          href="/scan" 
           className="text-xs px-3 py-1.5 rounded-md border border-white/10 hover:bg-white/5 transition-colors inline-block"
         >
-          View full activity log
+          Open the sample review
         </Link>
       </div>
     </div>
