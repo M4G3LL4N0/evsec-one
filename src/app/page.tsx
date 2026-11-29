@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { MarketingGraphicsStack } from "@/components/MarketingGraphicsStack";
-import { HeroProductPanel } from "@/components/HeroProductPanel";
 import { TrustStrip } from "@/components/TrustStrip";
 import { HomeHeader } from "@/components/marketing/home-header";
 import { siteConfig } from "@/lib/site";
@@ -366,8 +364,6 @@ export default function HomePage() {
           </footer>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6"><HeroProductPanel /></section>
-    <MarketingGraphicsStack />
     </main>
   );
 }
