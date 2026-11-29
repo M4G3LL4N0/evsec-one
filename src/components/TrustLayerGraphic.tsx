@@ -2,8 +2,8 @@
 export function TrustLayerGraphic() {
   const cards = [
     { t: "Demo-labeled", d: "Sample outputs — not production metrics." },
-    { t: "Human review", d: "Confirm high-stakes decisions with professionals." },
-    { t: "Your control", d: "Export and discard on your terms." },
+    { t: "Human review", d: "High-stakes security decisions need qualified professionals." },
+    { t: "Prototype boundary", d: "This demo stores selections only in page memory; it has no export or account controls." },
   ];
   return (
     <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">

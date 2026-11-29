@@ -11,13 +11,13 @@ export default function AboutPage() {
         </div>
 
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          Privacy and personal security made usable.
+          An early concept for clearer personal security.
         </h1>
 
         <p className="mt-6 max-w-2xl text-lg text-white/70">
-          EvSec-One helps everyday people understand where their data is exposed,
-          what risks matter most, and what to do next. We turn confusing privacy
-          problems into a clear, actionable protection workflow.
+          EvSec-One is a product prototype exploring how everyday people could understand
+          digital exposure and choose practical next steps. The site currently contains
+          illustrative screens and a local sample flow, not connected security services.
         </p>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 backdrop-blur-lg">
@@ -25,35 +25,33 @@ export default function AboutPage() {
           <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-black/40 to-black/20 p-6 backdrop-blur hover:border-white/20 transition-colors">
             <h2 className="text-xl font-medium">Why we exist</h2>
             <p className="mt-3 text-white/70">
-              Personal data is scattered across brokers, breach datasets, public
-              listings, and tracking systems. Most people have no visibility into
-              how exposed they are or how to improve it.
+              Personal security can be hard to navigate. The project is exploring a calmer
+              way to explain common exposure categories without creating fear or confusion.
             </p>
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-            <h2 className="text-xl font-medium">What EvSec-One does</h2>
+            <h2 className="text-xl font-medium">What works today</h2>
             <p className="mt-3 text-white/70">
-              We give users a Privacy Score, exposure visibility, removal guidance,
-              monitoring, and a calm action plan to improve their digital safety
-              over time.
+              The sample review filters fictional examples locally in your browser. It does
+              not collect personal details, check external sources, score a real person,
+              monitor accounts, or submit removal requests.
             </p>
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
             <h2 className="text-xl font-medium">Our principles</h2>
             <p className="mt-3 text-white/70">
-              Clarity over jargon. Practical protection over fear. Consumer-grade
-              usability with serious security thinking underneath.
+              Clarity over jargon. Practical protection over fear. Consumer-friendly
+              usability, prototype transparency, and evidence-backed claims.
             </p>
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
             <h2 className="text-xl font-medium">Why now</h2>
             <p className="mt-3 text-white/70">
-              Data exposure is growing faster than consumer understanding. People
-              need a personal security system that feels modern, simple, and
-              actionable.
+              The longer-term direction is to make personal security feel modern, simple,
+              and actionable. Connected data sources and protection workflows are not available yet.
             </p>
           </div>
         </div>
@@ -63,7 +61,7 @@ export default function AboutPage() {
             href="/scan"
             className="inline-flex items-center justify-center rounded-2xl bg-white px-5 py-3 font-medium text-black transition hover:opacity-90"
           >
-            Check Your Privacy Score
+            Explore the Sample Demo
           </Link>
         </div>
       </section>

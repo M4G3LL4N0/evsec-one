@@ -18,7 +18,7 @@ export function SiteHeader() {
             </a>
           ))}
           <Button variant="outline" size="sm" asChild>
-            <a href="/scan">Check Your Privacy Score</a>
+            <a href="/scan">Explore the Sample Demo</a>
           </Button>
         </nav>
       </div>

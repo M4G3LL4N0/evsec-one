@@ -21,7 +21,7 @@ export function SiteFooter() {
           ))}
         </nav>
         <p className="mt-8 text-sm text-white/40">
-          © {new Date().getFullYear()} Opsera. All rights reserved.
+          EvSec-One · Personal security product prototype.
         </p>
       </div>
     </footer>

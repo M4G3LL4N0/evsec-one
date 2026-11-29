@@ -1,60 +1,58 @@
 import Link from "next/link";
-import { MarketingGraphicsStack } from "@/components/MarketingGraphicsStack";
-import { HeroProductPanel } from "@/components/HeroProductPanel";
 import { TrustStrip } from "@/components/TrustStrip";
 import { HomeHeader } from "@/components/marketing/home-header";
 import { siteConfig } from "@/lib/site";
 
 const layers = [
   {
-    label: "Exposure Discovery",
-    title: "See where your data is visible.",
-    body: "Broker listings, breach residue, public discoverability, and profile exposure brought into one calm control layer.",
+    label: "Concept · Exposure discovery",
+    title: "Understand where exposure can happen.",
+    body: "The prototype explores how public profiles, people-search listings, and account habits could be organized in one calm view. No external sources are checked today.",
   },
   {
-    label: "Removal Workflows",
-    title: "Reduce what the internet can see.",
-    body: "Structured suppression queues, repeat monitoring, and guided actions instead of vague privacy advice.",
+    label: "Concept · Guided actions",
+    title: "Make safer next steps easier to see.",
+    body: "A future workflow could help people plan and track privacy actions. This prototype does not contact data brokers or submit removal requests.",
   },
   {
-    label: "Identity Monitoring",
-    title: "Track risk before it compounds.",
-    body: "Security posture, new findings, and practical priorities surfaced in a format normal people can actually use.",
+    label: "Concept · Personal security",
+    title: "Turn security ideas into clear priorities.",
+    body: "The design direction is practical guidance for everyday users. There is no live monitoring, identity alerting, or risk scoring in this prototype.",
   },
 ];
 
 const pillars = [
   {
     eyebrow: "Clarity",
-    title: "Consumer-readable security",
-    body: "No security theater. No niche jargon. Just a premium interface that explains what matters, why it matters, and what to do next.",
+    title: "Clear language, careful claims",
+    body: "The prototype uses plain language and marks examples so visitors can tell design direction from working product behavior.",
   },
   {
     eyebrow: "Control",
-    title: "Action, not just awareness",
-    body: "EvSec-One is built around reduction of exposure, not passive dashboards that tell users they have a problem and stop there.",
+    title: "Useful actions over alarm",
+    body: "The product direction is to make security tasks easier to understand. The current site demonstrates sample actions only; it does not change account or broker data.",
   },
   {
     eyebrow: "Infrastructure",
-    title: "Built to scale into a system",
-    body: "The surface product feels simple, but the underlying direction is a real protection layer for modern personal digital life.",
+    title: "A prototype with a focused direction",
+    body: "EvSec-One is an early concept for personal digital safety. Live services and connected data sources are not available yet.",
   },
 ];
 
 const stats = [
-  { label: "Protection Layers", value: "5" },
-  { label: "Core User Outcome", value: "Less Exposure" },
-  { label: "Positioning", value: "Security for Everyone" },
-  { label: "Operating Model", value: "Calm + Premium" },
+  { label: "Project Stage", value: "Early prototype" },
+  { label: "Live scanning", value: "Not available" },
+  { label: "Connected sources", value: "None" },
+  { label: "Accounts or billing", value: "Not connected" },
 ];
 
 const capabilities = [
-  "Privacy score and exposure posture",
-  "Public data broker visibility",
-  "Removal queue and suppression flow",
-  "Breach and identity monitoring",
-  "Guided hardening recommendations",
-  "Personal digital safety dashboard",
+  "Example exposure categories",
+  "A concept for public-data visibility",
+  "Ideas for guided privacy actions",
+  "Account-safety learning prompts",
+  "Illustrative hardening suggestions",
+  "A sample personal-security dashboard",
 ];
 
 export default function HomePage() {
@@ -75,21 +73,21 @@ export default function HomePage() {
           <div className="panel overflow-hidden rounded-[34px] px-6 py-8 md:px-10 md:py-12">
             <div className="mx-auto max-w-[980px] text-center">
               <div className="mb-5 inline-flex items-center rounded-full badge-chip px-4 py-2 text-xs uppercase tracking-[0.24em] text-white/72">
-                Consumer Privacy / Security Infrastructure
+                Personal Security · Product Prototype
               </div>
 
               <h1 className="mx-auto max-w-[980px] text-[42px] font-semibold leading-[0.96] tracking-[-0.05em] md:text-[74px]">
-                Security for everyone.
+                Personal security, made clearer.
                 <br />
                 <span className="bg-gradient-to-r from-white via-[#9cd5ff] to-[#74f0cf] bg-clip-text text-transparent">
-                  Premium control for modern digital life.
+                  A careful concept for everyday digital life.
                 </span>
               </h1>
 
               <p className="mx-auto mt-7 max-w-[860px] text-lg leading-8 text-white/68 md:text-[22px] md:leading-9">
-                EvSec-One turns personal digital security into a clear operating layer:
-                exposure visibility, removal workflows, posture monitoring, and guided
-                protection designed for normal people — not just security experts.
+                EvSec-One is an early product prototype exploring how people could understand
+                digital exposure and choose practical next steps. Its sample screens use
+                fictional data; live scans, monitoring, removals, accounts, and billing are not available.
               </p>
 
               <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -97,7 +95,7 @@ export default function HomePage() {
                   href="/scan"
                   className="inline-flex min-w-[220px] items-center justify-center rounded-full bg-gradient-to-r from-[#78b8ff] to-[#74f0cf] px-6 py-3.5 text-base font-semibold text-slate-950 shadow-[0_16px_45px_rgba(116,240,207,0.24)] transition hover:scale-[1.01]"
                 >
-                  Check Your Exposure
+                  Explore the Sample Demo
                 </Link>
                 <a
                   href="#platform"
@@ -129,15 +127,14 @@ export default function HomePage() {
           <div className="grid gap-6 lg:grid-cols-[1.02fr_0.98fr]">
             <div className="panel rounded-[34px] px-6 py-6 md:px-8 md:py-8">
               <div className="text-xs uppercase tracking-[0.24em] text-white/42">
-                Platform
+                Product direction · Prototype only
               </div>
               <h2 className="mt-4 max-w-[620px] text-[34px] font-semibold leading-tight tracking-[-0.04em] md:text-[52px]">
                 A calmer interface for a high-friction problem.
               </h2>
               <p className="mt-5 max-w-[660px] text-base leading-8 text-white/66 md:text-lg">
-                The product should feel like premium consumer software, not an anxiety
-                machine. That means clear prioritization, beautiful hierarchy, and a
-                protection model that tells users exactly what to do next.
+                The product direction is a calm, premium interface for a difficult topic.
+                The panels here show design concepts, not live protection services or personal results.
               </p>
 
               <div className="mt-8 space-y-4">
@@ -162,20 +159,20 @@ export default function HomePage() {
                     <div className="text-xs uppercase tracking-[0.16em] text-white/42">
                       EvSec-One Console
                     </div>
-                    <div className="mt-1 text-lg font-semibold">Digital Exposure Overview</div>
+                    <div className="mt-1 text-lg font-semibold">Illustrative Exposure Overview</div>
                   </div>
                   <div className="rounded-full border border-white/10 bg-white/6 px-3 py-1.5 text-xs text-white/74">
-                    Live posture
+                    Sample interface
                   </div>
                 </div>
 
                 <div className="mt-4 grid gap-4 md:grid-cols-2">
                   <div className="panel-soft rounded-3xl p-5">
                     <div className="text-xs uppercase tracking-[0.16em] text-white/46">
-                      Privacy Score
+                      Example score · fictional
                     </div>
                     <div className="mt-3 text-6xl font-semibold tracking-[-0.06em]">74</div>
-                    <div className="mt-2 text-sm text-white/62">Moderate exposure, high upside</div>
+                    <div className="mt-2 text-sm text-white/62">Illustrative sample; not a scan result</div>
                     <div className="mt-5 h-3 rounded-full bg-white/8">
                       <div className="metric-bar h-3 w-[74%] rounded-full" />
                     </div>
@@ -183,7 +180,7 @@ export default function HomePage() {
 
                   <div className="panel-soft rounded-3xl p-5">
                     <div className="text-xs uppercase tracking-[0.16em] text-white/46">
-                      Exposure Mix
+                      Example categories · fictional
                     </div>
                     <div className="mt-4 space-y-3">
                       <div>
@@ -225,7 +222,7 @@ export default function HomePage() {
                           Priority Queue
                         </div>
                         <div className="mt-2 text-2xl font-semibold tracking-tight">
-                          Reduce what can be found first.
+                          Example next step, shown for illustration.
                         </div>
                       </div>
                       <div className="rounded-full border border-white/10 bg-white/6 px-3 py-1.5 text-xs text-white/74">
@@ -236,26 +233,26 @@ export default function HomePage() {
                     <div className="mt-4 grid gap-3">
                       <div className="rounded-2xl border border-white/8 bg-black/20 px-4 py-4">
                         <div className="text-sm font-medium text-white">
-                          Remove public broker listings
+                          Review public profile details
                         </div>
                         <div className="mt-1 text-sm text-white/58">
-                          Highest leverage reduction path across personal discoverability.
+                          A sample action idea; this page does not remove data.
                         </div>
                       </div>
                       <div className="rounded-2xl border border-white/8 bg-black/20 px-4 py-4">
                         <div className="text-sm font-medium text-white">
-                          Rotate compromised credentials
+                          Strengthen account recovery
                         </div>
                         <div className="mt-1 text-sm text-white/58">
-                          Historical breach associations still affect account risk.
+                          An educational example, not a breach lookup or finding.
                         </div>
                       </div>
                       <div className="rounded-2xl border border-white/8 bg-black/20 px-4 py-4">
                         <div className="text-sm font-medium text-white">
-                          Enable higher-friction account hardening
+                          Explore privacy settings
                         </div>
                         <div className="mt-1 text-sm text-white/58">
-                          MFA, alias usage, and browser privacy settings improve posture fast.
+                          Sample guidance only; no account settings are checked or changed.
                         </div>
                       </div>
                     </div>
@@ -272,15 +269,13 @@ export default function HomePage() {
           <div className="panel rounded-[34px] px-6 py-8 md:px-8 md:py-10">
             <div className="max-w-[760px]">
               <div className="text-xs uppercase tracking-[0.24em] text-white/42">
-                Product Layers
+                Prototype concepts
               </div>
               <h2 className="mt-4 text-[34px] font-semibold tracking-[-0.04em] md:text-[52px]">
-                Not a single tool. A layered protection system.
+                A product direction, shown as a prototype.
               </h2>
               <p className="mt-5 text-base leading-8 text-white/66 md:text-lg">
-                EvSec-One is built as a stack of understandable protection layers, so the
-                user experience stays simple while the underlying product grows more
-                powerful over time.
+                These are areas the project is exploring. They are not active services, data feeds, or guarantees of protection.
               </p>
             </div>
 
@@ -291,7 +286,7 @@ export default function HomePage() {
                   className="panel-soft glow-line rounded-[28px] px-5 py-6"
                 >
                   <div className="text-xs uppercase tracking-[0.16em] text-white/42">
-                    Layer {index + 1}
+                    Concept {index + 1}
                   </div>
                   <div className="mt-3 text-2xl font-semibold tracking-tight text-white">
                     {item}
@@ -326,16 +321,15 @@ export default function HomePage() {
           <div className="panel rounded-[36px] px-6 py-8 text-center md:px-10 md:py-12">
             <div className="mx-auto max-w-[880px]">
               <div className="text-xs uppercase tracking-[0.24em] text-white/42">
-                Why EvSec-One
+                About this prototype
               </div>
               <h2 className="mt-4 text-[36px] font-semibold leading-tight tracking-[-0.05em] md:text-[58px]">
-                A premium security product for people who should never have needed to
-                become experts.
+                Designed around clarity, trust, and practical next steps.
               </h2>
               <p className="mt-6 text-base leading-8 text-white/66 md:text-lg">
-                The category should feel modern, high-trust, and useful from the first
-                screen. EvSec-One is designed to make exposure reduction and personal
-                digital safety feel clear, controlled, and inevitable.
+                This site is an early concept preview. The sample flow runs locally in your
+                browser and does not inspect accounts, search external services, store selections,
+                or provide a security assessment.
               </p>
 
               <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -343,7 +337,7 @@ export default function HomePage() {
                   href="/scan"
                   className="inline-flex min-w-[220px] items-center justify-center rounded-full bg-gradient-to-r from-[#78b8ff] to-[#74f0cf] px-6 py-3.5 text-base font-semibold text-slate-950 shadow-[0_16px_45px_rgba(116,240,207,0.24)] transition hover:scale-[1.01]"
                 >
-                  Start with a Scan
+                  Try the Local Sample
                 </Link>
                 <a
                   href={`https://${siteConfig.noaerthSubdomain}`}
@@ -359,7 +353,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-4 border-t border-white/8 pt-6 md:flex-row md:items-center md:justify-between">
               <div>
                 <span className="font-medium text-white/76">EvSec-One</span>
-                <span className="ml-2">Security for everyone.</span>
+                <span className="ml-2">Personal security, made clearer.</span>
               </div>
               <div className="flex flex-wrap items-center gap-5">
                 <span>{siteConfig.domain}</span>
@@ -370,8 +364,6 @@ export default function HomePage() {
           </footer>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6"><HeroProductPanel /></section>
-    <MarketingGraphicsStack />
     </main>
   );
 }

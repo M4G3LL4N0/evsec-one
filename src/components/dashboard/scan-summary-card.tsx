@@ -1,10 +1,12 @@
+import Link from "next/link";
+
 export function ScanSummaryCard() {
   return (
     <div className="p-6 border border-white/10 rounded-2xl bg-gradient-to-b from-black/50 to-black/20 backdrop-blur">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold">Scan History</h3>
+        <h3 className="text-lg font-semibold">Sample review summary</h3>
         <span className="text-xs px-2 py-1 rounded-full bg-blue-500/10 text-blue-400">
-          Automated
+          Fictional
         </span>
       </div>
       <div className="space-y-4">
@@ -18,11 +20,11 @@ export function ScanSummaryCard() {
                 </svg>
               </div>
               <div>
-                <div className="text-sm">Last Scan</div>
-                <div className="text-xs text-white/60">Completed with findings</div>
+                <div className="text-sm">Example review</div>
+                <div className="text-xs text-white/60">Fictional sample only</div>
               </div>
             </div>
-            <div className="text-sm font-medium">2:22 PM</div>
+            <div className="text-sm font-medium">Example</div>
           </div>
         </div>
 
@@ -36,11 +38,11 @@ export function ScanSummaryCard() {
                 </svg>
               </div>
               <div>
-                <div className="text-sm">Next Scan</div>
-                <div className="text-xs text-white/60">Scheduled by system</div>
+                <div className="text-sm">Live scans</div>
+                <div className="text-xs text-white/60">Not available</div>
               </div>
             </div>
-            <div className="text-sm font-medium">2:00 AM</div>
+            <div className="text-sm font-medium">—</div>
           </div>
         </div>
 
@@ -64,18 +66,18 @@ export function ScanSummaryCard() {
       </div>
 
       <div className="mt-6 flex gap-2">
-        <button className="flex-1 text-xs px-3 py-1.5 rounded-md border border-white/10 hover:bg-white/5 transition-colors flex items-center justify-center gap-1">
+        <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 flex-1 text-xs px-3 py-1.5 rounded-md border border-white/10 hover:bg-white/5 transition-colors flex items-center justify-center gap-1">
           <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none">
             <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           Results
         </button>
-        <button className="flex-1 text-xs px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors flex items-center justify-center gap-1">
+        <Link href="/scan" className="flex-1 text-xs px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 text-center transition-colors flex items-center justify-center gap-1 hover:from-purple-600 hover:to-indigo-600">
           <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none">
             <path d="M12 6v6m0 0v6m0-6h6m-6 0H6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          Run Scan
-        </button>
+          Open sample review
+        </Link>
       </div>
     </div>
   );

@@ -38,7 +38,7 @@ export function ActionCenter() {
             </span>
           </div>
         </div>
-        <button className="text-xs px-3 py-1 rounded-lg border border-white/10 hover:bg-white/5 transition-colors flex items-center gap-1">
+        <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-3 py-1 rounded-lg border border-white/10 hover:bg-white/5 transition-colors flex items-center gap-1">
           View all
           <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none">
             <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -71,7 +71,7 @@ export function ActionCenter() {
                     </div>
                     <p className="text-sm text-white/60 mt-1">{action.description}</p>
                   </div>
-                  <button className="text-xs px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors">
+                  <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors">
                     {action.actionLabel}
                   </button>
                 </div>
@@ -91,7 +91,7 @@ export function ActionCenter() {
           })}
       </div>
       <div className="mt-4 pt-4 border-t border-white/5 text-center">
-        <button className="text-xs px-3 py-1.5 rounded-md border border-white/10 hover:bg-white/5 transition-colors">
+        <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs px-3 py-1.5 rounded-md border border-white/10 hover:bg-white/5 transition-colors">
           View all recommended actions
         </button>
       </div>

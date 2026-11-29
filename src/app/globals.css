@@ -22,10 +22,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   color: var(--text);
   background:
     radial-gradient(circle at 14% 10%, rgba(116, 240, 207, 0.12), transparent 24%),
@@ -117,6 +119,12 @@ button {
   border-radius: 9999px;
   filter: blur(64px);
   pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .hero-orb {
+    display: none;
+  }
 }
 
 .metric-bar {

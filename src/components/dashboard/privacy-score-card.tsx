@@ -38,7 +38,7 @@ export function PrivacyScoreCard() {
             </div>
             <p className="text-sm text-white/70 max-w-[240px]">{privacyScore.description}</p>
           </div>
-          <button className="text-xs p-1.5 rounded-lg border border-white/10 hover:bg-white/5 transition-colors">
+          <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 text-xs p-1.5 rounded-lg border border-white/10 hover:bg-white/5 transition-colors">
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none">
               <path d="M12 16v-4m0-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

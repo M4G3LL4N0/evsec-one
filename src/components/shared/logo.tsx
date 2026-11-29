@@ -21,7 +21,7 @@ export function Logo() {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="font-semibold text-lg">Opsera</span>
+      <span className="font-semibold text-lg">EvSec-One</span>
     </div>
   );
 }

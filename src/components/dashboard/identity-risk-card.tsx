@@ -44,7 +44,7 @@ export function IdentityRiskCard() {
           ))}
         </div>
       </div>
-      <button className="mt-4 w-full text-xs px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors">
+      <button disabled className="disabled:cursor-not-allowed disabled:opacity-50 mt-4 w-full text-xs px-3 py-1.5 rounded-md bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 transition-colors">
         View Protection Options
       </button>
     </div>

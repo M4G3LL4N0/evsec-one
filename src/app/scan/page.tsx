@@ -1,177 +1,136 @@
 "use client";
 
 import { useState } from "react";
-import { SubpageVisual } from "@/components/SubpageVisual";
 import Link from "next/link";
+import { SubpageVisual } from "@/components/SubpageVisual";
 import { PageShell } from "@/components/shared/page-shell";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ShieldCheckIcon, UserIcon, EnvelopeIcon, PhoneIcon, MapPinIcon, LockClosedIcon, ClockIcon, EyeSlashIcon, CheckBadgeIcon, InformationCircleIcon, UserPlusIcon, CurrencyDollarIcon } from "@heroicons/react/24/outline";
-import { Loader2 } from "lucide-react";
+
+const sampleFindings = [
+  {
+    id: "profiles",
+    label: "Public profile exposure",
+    title: "Review public profile details",
+    detail: "Example: a public profile may reveal more contact or location detail than intended.",
+    priority: "Review",
+  },
+  {
+    id: "brokers",
+    label: "Data broker listings",
+    title: "Check people-search listings",
+    detail: "Example: people-search sites can publish records that are difficult to find in one place.",
+    priority: "Explore",
+  },
+  {
+    id: "accounts",
+    label: "Account security",
+    title: "Strengthen account recovery",
+    detail: "Example: unique passwords and multi-factor authentication can reduce account takeover risk.",
+    priority: "Harden",
+  },
+] as const;
+
+type FindingId = (typeof sampleFindings)[number]["id"];
 
 export default function ScanPage() {
-  const [loading, setLoading] = useState(false);
+  const [selected, setSelected] = useState<FindingId[]>([]);
+  const [showResults, setShowResults] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-
-    setTimeout(() => {
-      setLoading(false);
-      window.location.href = "/dashboard";
-    }, 1200);
+  function toggleFinding(id: FindingId) {
+    setShowResults(false);
+    setSelected((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
   }
+
+  const visibleFindings = sampleFindings.filter((finding) => selected.includes(finding.id));
 
   return (
     <>
-    <SubpageVisual variant="default" />
+      <SubpageVisual variant="default" />
       <PageShell
-      title="Check your Privacy Score"
-      description="Run a simple intake scan to see where your personal data may be exposed and what to fix first."
-    >
-      <div className="mx-auto max-w-xl rounded-2xl border border-white/10 bg-gradient-to-b from-black/40 to-black/20 p-8 backdrop-blur-lg relative overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.3)]">
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,16,31,0.6)_0%,rgba(7,16,31,0)_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-indigo-500/10 opacity-10"></div>
-        <div className="absolute -right-20 -top-20 w-40 h-40 rounded-full bg-purple-500/10 blur-3xl"></div>
-        <div className="absolute -left-20 -bottom-20 w-40 h-40 rounded-full bg-indigo-500/10 blur-3xl"></div>
-        {/* Header with progress indicator */}
-        <div className="mb-8">
-          <div className="w-full bg-white/5 rounded-full h-1.5 mb-3">
-            <div 
-              className="bg-gradient-to-r from-purple-500 to-indigo-500 h-1.5 rounded-full transition-all duration-300" 
-              style={{ width: loading ? '85%' : '100%' }}
-            />
+        title="Explore a sample exposure review"
+        description="See how EvSec-One could organize practical next steps. This interactive example runs in your browser and does not inspect real accounts or external services."
+      >
+        <div className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-slate-950/90 to-slate-900/70 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.35)] sm:p-9">
+          <div className="flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">Interactive product demo</p>
+              <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">Choose example areas</h2>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-white/70">Select topics to see fictional sample findings and suggested actions.</p>
+            </div>
+            <span className="inline-flex w-fit items-center rounded-full border border-emerald-200/20 bg-emerald-300/10 px-3 py-1.5 text-xs font-medium text-emerald-100">Local example · no account needed</span>
           </div>
-          <div className="text-center">
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-indigo-400 bg-clip-text text-transparent mb-2">
-              {loading ? 'Scan In Progress' : 'Privacy Scan'}
-            </h2>
-            <p className="text-white/70">
-              {loading ? 
-                'Checking 200+ sources for exposures' : 
-                'Enter your details to check for exposures'}
-            </p>
+
+          <fieldset className="mt-6">
+            <legend className="sr-only">Choose sample review topics</legend>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {sampleFindings.map((finding) => {
+                const checked = selected.includes(finding.id);
+                return (
+                  <label key={finding.id} className={`flex min-h-24 cursor-pointer items-start gap-3 rounded-2xl border p-4 transition ${checked ? "border-emerald-200/50 bg-emerald-300/10" : "border-white/10 bg-white/[0.03] hover:border-white/25"}`}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => toggleFinding(finding.id)}
+                      className="mt-1 size-4 accent-emerald-300"
+                    />
+                    <span className="text-sm font-medium leading-5 text-white">{finding.label}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button
+              type="button"
+              onClick={() => setShowResults(true)}
+              disabled={selected.length === 0}
+              className="min-h-12 bg-gradient-to-r from-purple-500 to-indigo-500 px-6 text-white hover:from-purple-600 hover:to-indigo-600 disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              Show sample findings
+            </Button>
+            <p className="text-xs leading-5 text-white/60">Your selections stay in page memory and are not sent or saved by this demo.</p>
+          </div>
+
+          <div aria-live="polite" aria-atomic="true" className="mt-6">
+            {selected.length === 0 && (
+              <p role="status" className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-white/70">Choose at least one topic to enable the sample findings button.</p>
+            )}
+            {showResults && visibleFindings.length > 0 && (
+              <section aria-labelledby="sample-results-title" className="rounded-2xl border border-white/10 bg-black/20 p-5 sm:p-6">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-200">Fictional sample data</p>
+                    <h3 id="sample-results-title" className="mt-1 text-xl font-semibold text-white">Example next steps</h3>
+                  </div>
+                  <span className="text-xs text-white/60">Not a scan or risk assessment</span>
+                </div>
+                <ul className="mt-4 space-y-3">
+                  {visibleFindings.map((finding) => (
+                    <li key={finding.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="font-medium text-white">{finding.title}</h4>
+                        <span className="rounded-full border border-white/10 px-2.5 py-1 text-xs text-emerald-100">{finding.priority}</span>
+                      </div>
+                      <p className="mt-2 text-sm leading-6 text-white/70">{finding.detail}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+
+          <p className="mt-6 border-t border-white/10 pt-5 text-xs leading-5 text-white/55">
+            This demo asks for no personal details and makes no external lookup. Website hosting may still process ordinary request metadata, such as an IP address, in server logs. The product is a prototype, not a security assessment or professional advice.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <Link href="/about" className="text-indigo-200 underline decoration-indigo-200/30 underline-offset-4 hover:text-white">About the prototype</Link>
+            <Link href="/dashboard" className="text-indigo-200 underline decoration-indigo-200/30 underline-offset-4 hover:text-white">View sample dashboard</Link>
           </div>
         </div>
-
-        {/* Dynamic content based on loading state */}
-        {loading ? (
-          <div className="animate-fade-in">
-            <div className="flex flex-col items-center justify-center py-8">
-              <div className="relative w-16 h-16 mb-6">
-                <div className="absolute inset-0 rounded-full border-2 border-white/10"></div>
-                <div className="absolute inset-1 rounded-full border-t-2 border-purple-400 animate-spin"></div>
-                <ShieldCheckIcon className="absolute inset-3 w-10 h-10 text-green-400" />
-              </div>
-              <h3 className="text-lg font-medium mb-1">Securely scanning...</h3>
-              <p className="text-sm text-white/60">This usually takes about 30 seconds</p>
-              
-              <div className="w-full mt-8 space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span>Data brokers</span>
-                  <Loader2 className="w-3 h-3 text-purple-400 animate-spin" />
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span>Breach archives</span>
-                  <span className="text-purple-400">Checking...</span>
-                </div>
-                <div className="flex items-center justify-between text-xs">
-                  <span>Public records</span>
-                  <span className="text-purple-400">Checking...</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="space-y-4">
-                <Input 
-                  placeholder="Full name" 
-                  required
-                  startIcon={<UserIcon className="w-4 h-4" />}
-                />
-                <Input
-                  placeholder="Email address"
-                  type="email"
-                  required
-                  startIcon={<EnvelopeIcon className="w-4 h-4" />}
-                />
-                <Input
-                  placeholder="Phone number"
-                  startIcon={<PhoneIcon className="w-4 h-4" />}
-                />
-                <Input
-                  placeholder="City / state"
-                  startIcon={<MapPinIcon className="w-4 h-4" />}
-                />
-              </div>
-
-              <Button 
-                type="submit" 
-                className="w-full bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600"
-              >
-                Start Secure Scan
-              </Button>
-            </form>
-
-            {/* Trust indicators */}
-            <div className="mt-6 grid grid-cols-2 gap-4 text-xs">
-              <div className="flex items-center gap-2 text-white/60">
-                <LockClosedIcon className="w-3 h-3 text-green-400" />
-                <span>256-bit encryption</span>
-              </div>
-              <div className="flex items-center gap-2 text-white/60">
-                <ClockIcon className="w-3 h-3 text-blue-400" />
-                <span>30-second scan</span>
-              </div>
-              <div className="flex items-center gap-2 text-white/60">
-                <EyeSlashIcon className="w-3 h-3 text-purple-400" />
-                <span>No data storage</span>
-              </div>
-              <div className="flex items-center gap-2 text-white/60">
-                <CheckBadgeIcon className="w-3 h-3 text-green-400" />
-                <span>Secure connection</span>
-              </div>
-            </div>
-
-            <div className="mt-8 rounded-2xl border border-white/10 bg-black/20 p-4 text-sm">
-              <div className="flex items-start gap-3">
-                <div className="p-1 rounded-md bg-blue-500/10">
-                  <InformationCircleIcon className="w-4 h-4 text-blue-400" />
-                </div>
-                <div>
-                  <h3 className="font-medium">What happens next?</h3>
-                  <p className="mt-1 text-white/60">
-                    We'll securely check for exposures across brokers, breaches, and public records.
-                    Results appear in your dashboard with clear next steps.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </>
-        )}
-
-        {!loading && (
-          <div className="mt-8 space-y-3">
-            <Link
-              href="/sign-up"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 px-4 py-3 text-sm font-medium text-white transition hover:from-purple-600 hover:to-indigo-600"
-            >
-              <UserPlusIcon className="w-4 h-4" />
-              Create Secure Account
-            </Link>
-            <Link
-              href="/pricing"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-transparent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/5"
-            >
-              <CurrencyDollarIcon className="w-4 h-4" />
-              View Protection Plans
-            </Link>
-          </div>
-        )}
-      </div>
-    </PageShell>
-  </>
-  )
+      </PageShell>
+    </>
+  );
 }

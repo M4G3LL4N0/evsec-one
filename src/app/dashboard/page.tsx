@@ -17,6 +17,9 @@ export default function DashboardPage() {
     <>
     <SubpageVisual variant="dashboard" />
       <DashboardShell>
+      <div role="note" className="mb-6 rounded-2xl border border-amber-200/20 bg-amber-200/5 px-5 py-4 text-sm leading-6 text-amber-50">
+        <strong className="font-semibold">Sample dashboard.</strong> Every score, alert, monitoring state, and activity item below is fictional example data. No scan or account monitoring is connected; dashboard controls are disabled in this prototype.
+      </div>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
